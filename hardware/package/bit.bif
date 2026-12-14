@@ -1,0 +1,4 @@
+all:
+{
+    [destination_device = pl] ..\build\vivado\kv260_od_dpu.bit
+}

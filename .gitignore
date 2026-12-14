@@ -1,0 +1,65 @@
+# Compiled C++ / C / kernel objects & build directories
+build/
+cmake-build-*/
+*.o
+*.a
+*.so
+*.ko
+*.mod
+*.mod.c
+*.mod.o
+*.cmd
+*.symvers
+*.order
+.tmp_versions/
+
+# Vivado / Vitis HLS / Bootgen generated artifacts (published on GitHub Releases)
+hardware/build/
+hardware/hls/hls_proj/
+hardware/hls/prj_*/
+hardware/hls/logs/
+hardware/vivado/prj/
+hardware/vivado/vivado_proj/
+hardware/vivado/.Xil/
+hardware/**/vivado_featurestore.json
+vivado_featurestore.json
+hardware/package/dist/
+hardware/package/*.dtbo
+hardware/selftest/od_dpu_selftest
+hardware/selftest/od_layer_profiler
+hardware/selftest/dpu_selftest
+hardware/selftest/dpu_layer_profiler
+hardware/driver/*.ko
+hardware/driver/*.o
+hardware/driver/*.mod*
+hardware/**/*.jou
+hardware/**/*.log
+*.jou
+*.log
+*.str
+
+# Large model weights & media streams (generated via scripts/ or attached to GitHub Releases)
+assets/models/*.caffemodel
+assets/models/*.onnx
+assets/models/*.xmodel
+assets/models/*.bin
+assets/streams/*.mp4
+!assets/streams/urban_traffic_real.mp4
+assets/streams/*.csv
+!assets/streams/.gitkeep
+
+# Raw transient captures & local caches
+data/raw/*
+!data/raw/.gitkeep
+release_bundle/
+__pycache__/
+*.pyc
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Keep committed evidence reports & measured campaign CSVs tracked
+!docs/assets/reports/
+!data/measured/
+!data/sample/
+!data/processed/

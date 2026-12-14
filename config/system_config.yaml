@@ -1,0 +1,81 @@
+system:
+  demo_name: "KV260 Dual-Core INT8 DPU Object Detection & ByteTrack MOT"
+  target_duration_sec: 0        # 0 = run until SIGINT/SIGTERM (overridable via --duration)
+  log_interval_ms: 1000
+
+threading:
+  core_ingestion: 0
+  core_dpu: 1
+  core_control: 2
+  core_ui: 3
+  enable_core_pinning: true
+  enable_rt_sched_fifo: true
+  rt_priority: 50
+
+video:
+  file_path: "assets/streams/urban_traffic_real.mp4"
+  target_fps: 30.0
+  frame_width: 640
+  frame_height: 360
+  pool_size: 16
+  loop_seamless: true
+  uncapped_mode: false
+  ram_preload: false
+
+dpu:
+  default_backend: "fpga_dual"  # fpga_dual | fpga_single | cpu_neon_int8 | cpu_ssd_fp32 | cpu_yolox_fp32 | fpga_dual_tracked
+  default_resolution: 300       # 160 | 224 | 300
+  pack_160_path: "assets/models/mobilenet_ssd_int8_160.bin"
+  pack_224_path: "assets/models/mobilenet_ssd_int8_224.bin"
+  pack_300_path: "assets/models/mobilenet_ssd_int8_300.bin"
+  ssd_caffemodel_path: "assets/models/mobilenet_ssd.caffemodel"
+  ssd_prototxt_path: "assets/models/mobilenet_ssd.prototxt"
+  yolox_onnx_path: "assets/models/yolox_nano.onnx"
+  fpga_cma_device: "/dev/dpu_cma"
+  fpga_uio_names:
+    - "kv260_od_dpu0"
+    - "kv260_od_dpu1"
+  fpga_cma_alloc_mb: 48
+  fpga_pl_clock_mhz: 142.857
+  fpga_lut_pct: 39.97
+  fpga_dsp_pct: 61.70
+  fpga_bram_pct: 19.44
+  fpga_uram_pct: 50.00
+  use_uio_irq: true
+  confidence_threshold: 0.25
+  nms_iou_threshold: 0.45
+  max_detections: 32
+  dnn_threads: 4
+
+mot:
+  enable_bytetrack: true
+  track_high_thresh: 0.28
+  track_low_thresh: 0.14
+  match_iou_thresh: 0.25
+  max_time_lost: 20
+  counting_line_y: 0.58
+
+ui:
+  mode: "drm"                   # drm | wayland | mjpeg_web | cli
+  drm_device: "/dev/dri/card0"
+  width: 1280
+  height: 720
+  target_fps: 60
+  msaa_samples: 0
+  enable_web_server: true
+  mjpeg_port: 8080
+  mjpeg_quality: 85
+  allow_software_gl: false
+  histogram_max_ms: 40.0
+  histogram_bins: 24
+  font_bold_path: "/usr/share/fonts/truetype/ubuntu/Ubuntu-B.ttf"
+  font_regular_path: "/usr/share/fonts/truetype/ubuntu/Ubuntu-R.ttf"
+  font_mono_path: "/usr/share/fonts/truetype/ubuntu/UbuntuMono-B.ttf"
+
+telemetry:
+  sys_poll_interval_ms: 500
+  latency_window_size: 1024
+  hwmon_root: "/sys/class/hwmon"
+  thermal_fallback_path: "/sys/class/thermal/thermal_zone0/temp"
+  proc_stat_path: "/proc/stat"
+  proc_statm_path: "/proc/self/statm"

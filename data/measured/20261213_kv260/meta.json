@@ -1,0 +1,20 @@
+{
+  "schema_version": "2.0",
+  "scenario": "B7",
+  "run_id": "run01",
+  "synthetic": false,
+  "created_utc": "2026-12-14T01:00:26.031093Z",
+  "os": "Ubuntu 24.04.2 LTS",
+  "kernel": "6.8.0-1036-xilinx",
+  "hardware_model": "ZynqMP KV260 revB",
+  "bitstream_hash": "sha256:ccd32dd85d7215ed848e107fc2c684b3cd8376e99205b7d2f7ca771b73a99d81",
+  "pl_clk_hz": 142857142,
+  "interval_sec": 0.5,
+  "samples_written": 33,
+  "sysfs_paths": {
+    "ina260_dir": "/sys/class/hwmon/hwmon2",
+    "ams_dir": "/sys/class/hwmon/hwmon0",
+    "thermal_fallback": ""
+  },
+  "notes": ""
+}

@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'feature/*'
+      - 'refactor/*'
+      - 'ci/*'
+      - 'feat/*'
+      - 'docs/*'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Build, HLS & C++20 Tests, 47-Layer Roofline Audit & Hygiene
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install C++20 toolchain, OpenCV, DRM/GBM/EGL/GLES2, Python, and ShellCheck
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            build-essential cmake pkg-config \
+            libopencv-dev libyaml-cpp-dev \
+            libdrm-dev libgbm-dev libegl-dev libgles-dev \
+            libegl-mesa0 libgl1-mesa-dri libgles2 \
+            python3 python3-pil python3-numpy python3-opencv python3-yaml \
+            shellcheck
+
+      - name: Shell script LF hygiene, executable bits (100755), bash -n, and ShellCheck
+        run: |
+          set -euo pipefail
+          mapfile -t SH_FILES < <(git ls-files '*.sh')
+          for f in "${SH_FILES[@]}"; do
+            cr_count=$(tr -cd '\r' < "$f" | wc -c)
+            if [[ "$cr_count" -ne 0 ]]; then
+              echo "ERROR: $f contains $cr_count CR (CRLF) byte(s); LF required." >&2
+              exit 1
+            fi
+            mode=$(git ls-files -s -- "$f" | awk '{print $1}')
+            if [[ "$mode" != "100755" ]]; then
+              echo "ERROR: $f git mode is $mode (expected 100755)." >&2
+              exit 1
+            fi
+            bash -n "$f"
+          done
+          echo "[ci] LF, +x (100755), & bash -n passed for ${#SH_FILES[@]} shell script(s)."
+          shellcheck -S warning "${SH_FILES[@]}"
+
+      - name: Build hardware selftest & 47-layer Roofline profiler (-Werror)
+        run: |
+          make -C hardware/selftest CFLAGS="-O3 -Wall -Wextra -Werror -std=c11"
+          make -C hardware/selftest clean
+
+      - name: Run C++20 core, NEON, ByteTrack & SSD decoder unit tests (tests/cpp)
+        run: |
+          make -C tests/cpp test
+          make -C tests/cpp clean
+
+      - name: Run Vitis HLS C++17 bit-exact kernel testbench (tests/hls)
+        run: |
+          make -C tests/hls test
+          make -C tests/hls clean
+
+      - name: Build full C++20 runtime (-Werror) and run headless CLI smoke test
+        run: |
+          set -euo pipefail
+          cmake -S . -B /tmp/ci_build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="-Werror"
+          cmake --build /tmp/ci_build -j"$(nproc)"
+          /tmp/ci_build/realtime_od_kv260 --config config/system_config.yaml --mode cli --backend cpu_neon_int8 --res 160 --duration 2
+
+      - name: Run Python evaluation unit tests (tests/python)
+        run: python3 -m unittest discover -s tests/python -v
+
+      - name: Run offline synthetic B0..B7 evaluation & strict silicon measurement audit
+        run: |
+          make demo-replay
+          make report
+
+      - name: Check relative Markdown links
+        run: python3 tools/check_links.py
+
+      - name: Scan for private paths, LAN IPs, hostnames, and secrets
+        env:
+          KV260_PRIVATE_PATTERNS: ${{ secrets.KV260_PRIVATE_PATTERNS }}
+        run: bash tools/check_brand_and_secrets.sh --scope ci
