@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Statistical evaluator, 47-layer Silicon Roofline auditor & Pillow chart generator.
 
 Ingests KV260 Dual-Core Object Detection campaign CSVs (B0..B7), optional 47-layer

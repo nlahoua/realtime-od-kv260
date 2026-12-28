@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 #ifndef KV260_OD_MODEL_PACK_H
 #define KV260_OD_MODEL_PACK_H
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Hardware Silicon Selftest for Dual-Core kv260_od_dpu v2 (0xA0000000 & 0xA0010000)
 #define _POSIX_C_SOURCE 200809L
 

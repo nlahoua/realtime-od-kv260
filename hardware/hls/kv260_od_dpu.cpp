@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 #include "kv260_od_dpu.h"
 
 static inline int8_t quantize_clamp_i8(

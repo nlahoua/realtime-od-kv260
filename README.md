@@ -1,7 +1,7 @@
 # Real-Time Dual-Core FPGA Object Detection & Tracking on AMD Kria KV260 (`realtime-od-kv260`)
 
 [![CI](https://github.com/nlahoua/realtime-od-kv260/actions/workflows/ci.yml/badge.svg)](https://github.com/nlahoua/realtime-od-kv260/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: PolyForm Noncommercial 1.0.0 / GPL-2.0-only](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0%20%2F%20GPL--2.0--only-64748B.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-AMD%20Kria%20KV260%20(xck26)-orange.svg)](docs/hardware.md)
 [![Vivado](https://img.shields.io/badge/Vivado%20%26%20HLS-2026.2-0071b2.svg)](hardware/hls/README.md)
 [![C++20](https://img.shields.io/badge/Runtime-C%2B%2B20%20Zero--Copy%20%2B%20NEON-009e73.svg)](src/processing/DualDpuEngine.cpp)
@@ -153,3 +153,9 @@ make report
 - [`docs/evaluation.md`](docs/evaluation.md) — Full `B0..B7` benchmark tables, 47-layer Roofline analysis, PTQ ablation & strict invariants.
 - [`docs/design-decisions.md`](docs/design-decisions.md) & [`docs/lessons-learned.md`](docs/lessons-learned.md) — Architectural rationale and real KV260 silicon bring-up lessons (`TOW` ISR, `COR` AP_DONE, FF compaction, IOPLL dividers, real-time queue bounds).
 - [`CHANGELOG.md`](CHANGELOG.md) & [`CONTRIBUTING.md`](CONTRIBUTING.md) — Release history and contribution workflow.
+
+## 6. License
+
+Licensed under the [**PolyForm Noncommercial License 1.0.0**](LICENSE) (`PolyForm-Noncommercial-1.0.0`; see [`NOTICE`](NOTICE)) for the userspace C++20 runtime, Vitis HLS C++, Vivado scripts, Python tools, and documentation; the out-of-tree Linux kernel module (`dpu_cma.ko`) is licensed separately under [**`GPL-2.0-only`**](hardware/driver/dpu_cma.c) (`GPL-2.0 WITH Linux-syscall-note` in [`dpu_cma.h`](hardware/driver/dpu_cma.h)). Proprietary `libMali` binaries are not redistributed in Git.
+
+Reading, academic study, and personal noncommercial research are permitted, plus a 30-day internal non-production technical evaluation for prospective employers and clients (see [`NOTICE`](NOTICE)). Any commercial use, production deployment, or commercial product/service integration requires a separate commercial license — inquiries via [@nlahoua](https://github.com/nlahoua).

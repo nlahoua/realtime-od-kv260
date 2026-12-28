@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Minimal host C++17 ap_uint<128> shim for bit-exact GCC verification of kv260_dpu.cpp in CI without Vitis HLS.
 #ifndef KV260_SHIM_AP_INT_H
 #define KV260_SHIM_AP_INT_H

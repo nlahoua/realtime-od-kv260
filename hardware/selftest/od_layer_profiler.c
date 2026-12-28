@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // KV260 Dual-Core INT8 Object Detection DPU (47-Layer MobileNetV1-SSD) Silicon Profiler & Roofline Audit
 #define _GNU_SOURCE
 #include <dirent.h>

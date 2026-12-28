@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Synchronized KV260 hardware sysfs & Dual-Core Object Detection telemetry logger.
 
 Polls Linux /proc/stat, INA260 SOM power/voltage/current, Xilinx AMS LPD/FPD/PL

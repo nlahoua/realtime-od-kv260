@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Real-Time Object Detection on KV260 Dual-Core INT8 DPU — Root Build, Test, Eval & Deploy Makefile
 # Compatible with Ubuntu 24.04 (KV260 & CI), Linux, WSL2, and Git Bash.
 

@@ -1,0 +1,36 @@
+Required Notice: Copyright (c) 2026 Nizar Lahouague (https://github.com/nlahoua)
+
+## Licensing Scope (`PolyForm-Noncommercial-1.0.0`)
+
+Unless explicitly stated otherwise below, all original source code, firmware,
+hardware description files (Verilog/SystemVerilog RTL, Vitis HLS, constraints,
+and build scripts), FPGA bitstream artifacts, schematics, PCB layout and
+manufacturing files, and technical documentation in this repository are made
+available under the **PolyForm Noncommercial License 1.0.0**
+(`SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0`; see `LICENSE`).
+
+Reading, academic study, public research, and personal noncommercial
+experimentation are permitted in accordance with `LICENSE`.
+
+## Limited 30-Day Technical Evaluation Grant
+
+Prospective employers, clients, and technical evaluators acting on behalf of a
+commercial organization are granted a limited, non-exclusive, non-transferable,
+royalty-free permission to clone, compile, and run the material in this
+repository strictly for internal, non-production technical evaluation of the
+author's engineering work for up to thirty (30) calendar days.
+
+Any commercial use—including internal production deployment (such as in-house
+test benches, laboratory/manufacturing tooling, or trading/risk operations),
+commercial distribution, or integration into commercial hardware, software, or
+SaaS products—requires a separate written commercial license from the author.
+
+## Commercial Licensing Inquiries
+
+For commercial licensing, custom integration, or consulting inquiries, contact
+Nizar Lahouague via <https://github.com/nlahoua>.
+
+## Component & Third-Party Notices
+
+- **Linux Kernel Module (`GPL-2.0-only`):** `hardware/driver/dpu_cma.c` is licensed separately under `GPL-2.0-only`, and its userspace UAPI header `hardware/driver/dpu_cma.h` is licensed under `GPL-2.0 WITH Linux-syscall-note`. Userspace components interface with the driver strictly across the Linux kernel syscall/device boundary.
+- **Proprietary Binaries:** Proprietary AMD/Xilinx `libMali` binaries are never redistributed in this repository.

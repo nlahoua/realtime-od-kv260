@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Repository hygiene scanner for Real-Time Object Detection Dual-Core DPU KV260.
 # Verifies zero hardcoded secrets, private RFC1918 LAN addresses, or local workstation user paths.
 
